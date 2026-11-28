@@ -1,0 +1,8 @@
+{
+  "name": "Shariatpur Tours & Travel Agency",
+  "description": "Trusted air ticket booking, ticket date changes, holiday packages, Malaysia 2026 document assistance, and overseas work permits for Laos and Vietnam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
