@@ -1,6 +1,7 @@
 import type {NextConfig} from 'next';
 
 const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+const basePath = isGitHubPages ? '/shariatpur-tour-s-travel-agency' : '';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,9 +11,13 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   // Allow access to remote image placeholder.
   images: {
-    unoptimized: true,
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     remotePatterns: [
       {
         protocol: 'https',
@@ -23,7 +28,7 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'export',
-  ...(isGitHubPages ? {basePath: '/shariatpur-tour-s-travel-agency'} : {}),
+  ...(basePath ? {basePath} : {}),
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
